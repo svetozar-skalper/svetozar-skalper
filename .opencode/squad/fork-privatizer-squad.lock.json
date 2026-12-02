@@ -1,0 +1,27 @@
+{
+  "agents/fork-privatizer-squad/docs.md": {
+    "frontmatter": "ca848521675637d2db238bd4ce1b451adda84909836285724a67a96ed118474c",
+    "prefix": "b4cb98be4fb59f90a0d765f625c5e818a4587fb3d2ca6125437f81cbc3ed0302",
+    "contract": "3f1065310157bae4d7f67e68fa430c908af56634ee8eacebf7924554d291a863"
+  },
+  "agents/fork-privatizer-squad/impl.md": {
+    "frontmatter": "4e657b7e3a1ae0ace4ca8f4dc0c5e6e33ec2094980e20d6e4e1c7511e4b1e3ff",
+    "prefix": "b4cb98be4fb59f90a0d765f625c5e818a4587fb3d2ca6125437f81cbc3ed0302",
+    "contract": "856c115d44deb5712f92fe88c5adc1ca6dc4ff598dadca975c3a1f2c7f1391f0"
+  },
+  "agents/fork-privatizer-squad/root.md": {
+    "frontmatter": "298ce5c3f75681dc21be0957191a580fa19b78acbdf7ea227c9e03a3132b6c15",
+    "prefix": "b4cb98be4fb59f90a0d765f625c5e818a4587fb3d2ca6125437f81cbc3ed0302",
+    "contract": "2324859c355f9ffd4920bf20d21f81d0565df792a5c402891fc5fcd787a644cb"
+  },
+  "agents/fork-privatizer-squad/spec.md": {
+    "frontmatter": "e7d15d7af0ed8b8c51ddbf490647842701f8a90d22e71a26da1c9015d9226161",
+    "prefix": "b4cb98be4fb59f90a0d765f625c5e818a4587fb3d2ca6125437f81cbc3ed0302",
+    "contract": "ac60957292ba4ba4cfbe05c393b723d024ec094c8fa99eadd5c796e27342d42e"
+  },
+  "agents/fork-privatizer-squad/tests.md": {
+    "frontmatter": "b0f2105e528cacb1ed26b845849b34f0026b5ee9ad2492fb232cb6875cb6a1d6",
+    "prefix": "b4cb98be4fb59f90a0d765f625c5e818a4587fb3d2ca6125437f81cbc3ed0302",
+    "contract": "c62f80a0c0de2cf86adbdca22628f0e09273e598c3eccd67b6a68a7160e5a267"
+  }
+}

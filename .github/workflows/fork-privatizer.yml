@@ -1,0 +1,59 @@
+name: Fork Privatizer
+
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+    inputs:
+      live:
+        description: 'Perform real actions (default: dry-run)'
+        type: boolean
+        default: false
+
+# The workflow token is read-only by design: every privileged action below runs
+# on a short-lived GitHub App installation token instead.
+permissions:
+  contents: read
+
+concurrency:
+  group: fork-privatizer
+  cancel-in-progress: false
+
+jobs:
+  privatize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Mint an installation token for the personal account
+        id: user_token
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ secrets.fork_app_id }}
+          private-key: ${{ secrets.fork_app_private_key }}
+          owner: svetozar-skalper
+
+      - name: Mint an installation token for the organization
+        id: org_token
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ secrets.fork_app_id }}
+          private-key: ${{ secrets.fork_app_private_key }}
+          owner: svetozar-skalper-corporation
+
+      - name: Privatize forks
+        env:
+          LIVE: ${{ inputs.live || 'false' }}
+          FORK_USER_TOKEN: ${{ steps.user_token.outputs.token }}
+          FORK_ORG_TOKEN: ${{ steps.org_token.outputs.token }}
+        run: |
+          if [ "$LIVE" = "true" ]; then
+            echo "live run: forks will be privatized and originals deleted after verification"
+            python3 scripts/privatize_forks.py --live
+          else
+            echo "dry run: plan only, nothing is mutated"
+            python3 scripts/privatize_forks.py
+          fi

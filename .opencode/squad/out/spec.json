@@ -1,0 +1,88 @@
+{
+  "interfaces": [
+    {
+      "name": "workflow_inputs",
+      "signature": "live?: boolean — when false (default), workflow outputs dry-run report only; when true, performs real actions. Read from workflow_dispatch input."
+    },
+    {
+      "name": "secrets",
+      "signature": "fork_app_id: string — GitHub App ID (App ID 6031527)\nfork_app_private_key: string — GitHub App private key (never logged, never in repo)\nfork_app_user_installation_id: string — per-user installation ID, minted short-lived token\nfork_app_organization_installation_id: string — per-org installation ID, minted short-lived token"
+    },
+    {
+      "name": "fork_selection_function",
+      "signature": "(repos: Array<{owner: string; repo_name: string}>): string — pure function taking list of repos from two owners, returns chosen repo name. Dedupe rule: same repo_name across both owners → pick one; prefer org copy when available."
+    },
+    {
+      "name": "clone_fork_function",
+      "signature": "(fork_repo_full_name: string; target_dir: string): Promise<void> — clone the chosen fork locally using git"
+    },
+    {
+      "name": "create_org_repo_function",
+      "signature": "(org_name: string; repo_name: string; private: boolean): Promise<string> — create private org repo named {original_project}-fork when absent; return repo URL"
+    },
+    {
+      "name": "push_branches_tags_function",
+      "signature": "(local_dir: string; org_repo_full_name: string; default_branch: string): Promise<void> — push ALL branches and tags to org repo, set default branch"
+    },
+    {
+      "name": "verify_push_function",
+      "signature": "(org_repo_full_name: string): Promise<boolean> — verify push was successful by checking repo has branches/tags"
+    },
+    {
+      "name": "delete_fork_function",
+      "signature": "(fork_full_name: string): Promise<boolean> — delete original public fork only after verified push; return true if deleted, false if skipped"
+    },
+    {
+      "name": "per_repo_summary_function",
+      "signature": "(repo_name: string; actions: Array<{action: string; status: string}>): void — write per-repo summary of actions and skips"
+    }
+  ],
+  "slices": {
+    "impl": {
+      "description": "Source code implementing the workflow and script interfaces. Contains the GitHub Actions workflow YAML and the pure fork-selection function.",
+      "write_targets": []
+    },
+    "tests": {
+      "description": "Tests encoding the acceptance checks: delete-only-after-verified-push rule, dedupe/prefer-org selection. Must cover all 8 confirmed decisions.",
+      "write_targets": []
+    },
+    "docs": {
+      "description": "User/developer documentation: README workflow explanation, setup instructions for GitHub App, safety (dry-run by default), and idempotency guarantees.",
+      "write_targets": []
+    }
+  },
+  "acceptance": [
+    {
+      "decision": "1. Host repo for the workflow + squad: this repo, github.com/svetozar-skalper/svetozar-skalper (personal account, default branch main).",
+      "check": "Verify workflow file resides in this repo at .github/workflows/fork-privatizer.yml with correct path."
+    },
+    {
+      "decision": "2. Auth: GitHub App owned by @svetozar-skalper (App ID 6031527) installed on BOTH owners; workflow mints short-lived installation tokens per owner.",
+      "check": "Verify workflow reads secrets fork_app_id, fork_app_private_key, fork_app_user_installation_id, fork_app_organization_installation_id; App permissions include Administration write, Contents write, Workflows write, Metadata read."
+    },
+    {
+      "decision": "3. Actions secrets exact names: fork_app_id, fork_app_private_key, fork_app_user_installation_id, fork_app_organization_installation_id. No credential material in repo, workflow file, or logs.",
+      "check": "Grep workflow and repo for these exact secret names; confirm no raw key material appears anywhere."
+    },
+    {
+      "decision": "4. Dedupe rule: two repos with SAME repository name across the two owners are duplicates — pick one; when at least one copy is on the organization, prefer the org copy.",
+      "check": "Fork-selection function tested: same repo_name in both owners → returns one; org copy preferred over personal fork."
+    },
+    {
+      "decision": "5. Re-publish: public fork cannot be made private in place; clone chosen fork, create private org repo named {original_project}-fork when absent, push ALL branches and tags, set default branch.",
+      "check": "Workflow steps: git clone → create org repo (if missing) → push --all --tags → set default branch."
+    },
+    {
+      "decision": "6. Delete original public fork only AFTER private push is verified; if verification fails, delete nothing and continue with the rest.",
+      "check": "Workflow conditional: verify_push → delete_fork; if !verify_push → skip delete, continue loop, record skip in summary."
+    },
+    {
+      "decision": "7. Idempotent; never abort whole run for one failing repo; write per-repo summary of actions and skips.",
+      "check": "Workflow try/catch per repository; summary file written at end with per-repo action/status matrix."
+    },
+    {
+      "decision": "8. SAFETY: scheduled run is dry-run report by default; real actions happen only on workflow_dispatch with explicit live=true input. Tests must cover delete-only-after-verified-push rule and dedupe/prefer-org selection.",
+      "check": "Workflow triggers: schedule (dry-run report only) + workflow_dispatch (live=true). Tests exist for decisions 6 and 4."
+    }
+  ]
+}
