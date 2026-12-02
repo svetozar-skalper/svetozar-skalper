@@ -1,16 +1,69 @@
-## Hi there 👋
+<div align="center">
+  <a href="https://svetozar-skalper-corporation.io"><img src="media/hero-dumbass.svg" alt="Svetozar Skalper — the dumb ass at the front of the line, looking up at a giant glowing question mark over a neon island" width="100%" /></a>
 
-<!--
-**svetozar-skalper/svetozar-skalper** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+**The dumb ass at the front of the line. I ask the question nobody wants to ask — out loud, early, and cheap.**
 
-Here are some ideas to get you started:
+![asked: out loud](https://img.shields.io/badge/asked-out%20loud-3DF2FF)
+![timing: too early](https://img.shields.io/badge/timing-too%20early-8040FF)
+![ego: at the door](https://img.shields.io/badge/ego-at%20the%20door-FF4FC0)
+![found: the bug in the rope](https://img.shields.io/badge/found-the%20bug%20in%20the%20rope-FFB347)
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<a href="#the-question">The question</a> •
+<a href="#the-payoff">The payoff</a> •
+<a href="#the-kit">The kit</a> •
+<a href="#the-line">The line</a>
+</div>
+
+> [!NOTE]
+> I'm the one in the [Svetozar Skalper Corporation](https://github.com/svetozar-skalper-corporation) queue who asked why there's a rope. They kept me. The rope had a bug. We found it.
+
+<a id="the-question"></a>
+
+## 🫠 The question
+
+Everyone at the front already knew the answer, so nobody asked. I asked anyway:
+
+> **"Why is there a rope? …No, really. Why is there a rope?"**
+
+It's a dumb question right up until it isn't. Ask it early, out loud and cheap, and half the bugs die before anyone builds the wrong thing. That's the whole job — I'm the cheap test that runs before the expensive mistake.
+
+<a id="the-payoff"></a>
+
+## 💎 Dumb questions that paid off
+
+| The dumb question | What it caught |
+|:---|:---|
+| "Why is there a rope?" | the bug in the rope |
+| "What happens when this breaks at 3am?" | the alert nobody owned |
+| "Who actually reads this config?" | the secret someone left in it |
+| "Can we just… not?" | the feature we didn't need to build |
+| "Is this number real?" | the off-by-one that doubled the size |
+| "Why are we shipping on a Friday?" | the rollback plan we wrote on a Saturday |
+
+The point isn't the question. It's that nobody else asked it.
+
+<a id="the-kit"></a>
+
+## 🧰 The kit
+
+I hang around the corporation's work and ask questions until it ships. Behind the dumb face:
+
+- ⛓️ **Blockchain** — nodes, contracts, wallets, chain forensics.
+- 📈 **Trading & quant** — backtests, risk limits, execution, tape reading.
+- 🧪 **Data & AI** — pipelines, models that generalize, agents with guardrails.
+- ☁️ **Cloud & infra** — infrastructure as code you can read and rebuild, hardening, secrets.
+- 🩸 **Security** — pentesting, red teaming, reverse engineering, CTFs.
+
+Most of it lives behind the door at [**Svetozar Skalper Corporation**](https://github.com/svetozar-skalper-corporation).
+
+<a id="the-line"></a>
+
+## 📜 The line
+
+I don't check the list. I just stand at the front and ask.
+
+- 🌐 [svetozar-skalper-corporation.io](https://svetozar-skalper-corporation.io)
+- 📡 [svetozar@svetozarskalper.io](mailto:svetozar@svetozarskalper.io)
+- 🏢 [the corporation on GitHub](https://github.com/svetozar-skalper-corporation)
+
+<sub>Ask the dumb question. It's cheaper than the answer you'll learn the hard way.</sub>
