@@ -114,3 +114,9 @@ I don't check the list. I just stand at the front and ask.
 - 🏢 [the corporation on GitHub](https://github.com/svetozar-skalper-corporation)
 
 <sub>Ask the dumb question. It's cheaper than the answer you'll learn the hard way.</sub>
+
+<div align="center">
+  <img src="media/svetozar-skalper-logo.png" alt="Svetozar Skalper Corporation" width="380" />
+
+  **Svetozar Skalper Corporation is a Sci-Fi VIP member.** — and I'm a proud official of it.
+</div>
