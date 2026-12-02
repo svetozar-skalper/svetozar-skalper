@@ -11,6 +11,9 @@
 <a href="#the-question">The question</a> •
 <a href="#the-lineup">The lineup</a> •
 <a href="#the-payoff">The payoff</a> •
+<a href="#the-ledger">The ledger</a> •
+<a href="#the-tape">The tape</a> •
+<a href="#the-lunatic-wing">The lunatic wing</a> •
 <a href="#the-kit">The kit</a> •
 <a href="#the-line">The line</a>
 </div>
@@ -57,6 +60,30 @@ I'm the last one. It's the best job in the queue.
 | "Why are we shipping on a Friday?" | the rollback plan we wrote on a Saturday |
 
 The point isn't the question. It's that nobody else asked it.
+
+<a id="the-ledger"></a>
+
+## ⛓️ On the ledger
+
+Same dumb question on-chain: *"who can actually spend this, and what happens if they do?"* Blocks, wallets, contracts, bridges — the parts that only hurt when nobody asked.
+
+<img src="media/on-the-chain.svg" alt="A gold chain of holographic diamond blocks over a node network" width="100%" />
+
+<a id="the-tape"></a>
+
+## 📈 On the tape
+
+And at sixty frames a second: *"is this edge real, or a curve I fitted to noise?"* Backtests, risk limits, execution and tape reading — sized and logged before it's believed.
+
+<img src="media/on-the-tape.svg" alt="A neon candlestick chart with a holographic trend and a diamond signal" width="100%" />
+
+<a id="the-lunatic-wing"></a>
+
+## 🌀 The lunatic wing
+
+When the answer isn't on a chart or a chain, I go here: eyes open, rings spinning, mushrooms growing, every dumb question at once. Not a bug — the lab.
+
+<img src="media/psychedelic.svg" alt="A psychedelic third eye over trippy rings, mushrooms and question marks" width="100%" />
 
 <a id="the-kit"></a>
 

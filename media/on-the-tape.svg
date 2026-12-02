@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" role="img" aria-label="Svetozar Skalper on the tape: a neon candlestick chart with a holographic trend and a diamond signal">
+  <title>On the tape — Svetozar Skalper</title>
+  <defs>
+    <linearGradient id="holo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3df2ff"/><stop offset=".4" stop-color="#8040ff"/><stop offset=".75" stop-color="#ff4fc0"/><stop offset="1" stop-color="#ffb347"/></linearGradient>
+    <linearGradient id="up" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5dff9e"/><stop offset="1" stop-color="#3df2ff"/></linearGradient>
+    <linearGradient id="dn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4fc0"/><stop offset="1" stop-color="#8040ff"/></linearGradient>
+    <radialGradient id="halo" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#3df2ff" stop-opacity=".22"/><stop offset="1" stop-color="#8040ff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="vign" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0810" stop-opacity=".85"/><stop offset=".28" stop-color="#0d0810" stop-opacity="0"/><stop offset=".8" stop-color="#0d0810" stop-opacity="0"/><stop offset="1" stop-color="#0d0810" stop-opacity=".95"/></linearGradient>
+    <filter id="neon" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="frame"><rect width="1200" height="340"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+  <rect width="1200" height="340" fill="#0d0810"/>
+  <ellipse cx="600" cy="180" rx="640" ry="170" fill="url(#halo)"/>
+  <g stroke="#3df2ff" stroke-opacity=".1" stroke-width="1">
+  <line x1="120" y1="50" x2="120" y2="310"/>
+  <line x1="240" y1="50" x2="240" y2="310"/>
+  <line x1="360" y1="50" x2="360" y2="310"/>
+  <line x1="480" y1="50" x2="480" y2="310"/>
+  <line x1="600" y1="50" x2="600" y2="310"/>
+  <line x1="720" y1="50" x2="720" y2="310"/>
+  <line x1="840" y1="50" x2="840" y2="310"/>
+  <line x1="960" y1="50" x2="960" y2="310"/>
+  <line x1="1080" y1="50" x2="1080" y2="310"/>
+  <line x1="90" y1="80" x2="1120" y2="80"/>
+  <line x1="90" y1="140" x2="1120" y2="140"/>
+  <line x1="90" y1="200" x2="1120" y2="200"/>
+  <line x1="90" y1="260" x2="1120" y2="260"/>
+  </g>
+  <g filter="url(#neon)"><line x1="150" y1="199" x2="150" y2="234" stroke="url(#up)" stroke-width="2.5"/><rect x="139" y="213" width="22" height="6" rx="3" fill="url(#up)"/></g>
+  <g filter="url(#neon)"><line x1="216" y1="199" x2="216" y2="227" stroke="url(#up)" stroke-width="2.5"/><rect x="205" y="212" width="22" height="6" rx="3" fill="url(#up)"/></g>
+  <g filter="url(#neon)"><line x1="282" y1="174" x2="282" y2="227" stroke="url(#up)" stroke-width="2.5"/><rect x="271" y="188" width="22" height="24" rx="3" fill="url(#up)"/></g>
+  <g filter="url(#neon)"><line x1="348" y1="180" x2="348" y2="224" stroke="url(#dn)" stroke-width="2.5"/><rect x="337" y="188" width="22" height="27" rx="3" fill="url(#dn)"/></g>
+  <g filter="url(#neon)"><line x1="414" y1="165" x2="414" y2="230" stroke="url(#up)" stroke-width="2.5"/><rect x="403" y="182" width="22" height="32" rx="3" fill="url(#up)"/></g>
+  <g filter="url(#neon)"><line x1="480" y1="126" x2="480" y2="201" stroke="url(#up)" stroke-width="2.5"/><rect x="469" y="145" width="22" height="36" rx="3" fill="url(#up)"/></g>
+  <g filter="url(#neon)"><line x1="546" y1="131" x2="546" y2="169" stroke="url(#dn)" stroke-width="2.5"/><rect x="535" y="145" width="22" height="15" rx="3" fill="url(#dn)"/></g>
+  <g filter="url(#neon)"><line x1="612" y1="108" x2="612" y2="167" stroke="url(#up)" stroke-width="2.5"/><rect x="601" y="122" width="22" height="39" rx="3" fill="url(#up)"/></g>
+  <g filter="url(#neon)"><line x1="678" y1="96" x2="678" y2="128" stroke="url(#up)" stroke-width="2.5"/><rect x="667" y="98" width="22" height="24" rx="3" fill="url(#up)"/></g>
+  <g filter="url(#neon)"><line x1="744" y1="96" x2="744" y2="115" stroke="url(#up)" stroke-width="2.5"/><rect x="733" y="97" width="22" height="6" rx="3" fill="url(#up)"/></g>
+  <g filter="url(#neon)"><line x1="810" y1="96" x2="810" y2="113" stroke="url(#dn)" stroke-width="2.5"/><rect x="799" y="97" width="22" height="6" rx="3" fill="url(#dn)"/></g>
+  <g filter="url(#neon)"><line x1="876" y1="96" x2="876" y2="126" stroke="url(#dn)" stroke-width="2.5"/><rect x="865" y="100" width="22" height="16" rx="3" fill="url(#dn)"/></g>
+  <g filter="url(#neon)"><line x1="942" y1="96" x2="942" y2="177" stroke="url(#dn)" stroke-width="2.5"/><rect x="931" y="116" width="22" height="44" rx="3" fill="url(#dn)"/></g>
+  <g filter="url(#neon)"><line x1="1008" y1="149" x2="1008" y2="188" stroke="url(#dn)" stroke-width="2.5"/><rect x="997" y="160" width="22" height="19" rx="3" fill="url(#dn)"/></g>
+  <g filter="url(#neon)"><line x1="1074" y1="156" x2="1074" y2="196" stroke="url(#up)" stroke-width="2.5"/><rect x="1063" y="163" width="22" height="16" rx="3" fill="url(#up)"/></g>
+  <polyline points="150,213 216,212 282,188 348,214 414,182 480,145 546,160 612,122 678,98 744,97 810,100 876,116 942,160 1008,179 1074,163" fill="none" stroke="url(#holo)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#neon)"/>
+  <g transform="translate(1074 115.29850243955752) scale(.18)" filter="url(#neon)"><path d="M-96,-124 L96,-124 L152,-30 L0,186 L-152,-30 Z" fill="url(#holo)" stroke="#0d0810" stroke-width="7"/></g>
+  <circle cx="1074" cy="163" r="7" fill="url(#holo)" filter="url(#neon)"/>
+  <rect width="1200" height="340" fill="url(#vign)"/>
+  </g>
+</svg>
