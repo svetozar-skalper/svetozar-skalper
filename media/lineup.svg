@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" role="img" aria-label="The queue at Svetozar Skalper Corporation: the wizard, the nerd, the life lover and the dumb ass at the front">
+  <title>The lineup — the queue at Svetozar Skalper</title>
+  <defs>
+    <linearGradient id="holo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3df2ff"/><stop offset=".38" stop-color="#8040ff"/><stop offset=".72" stop-color="#ff4fc0"/><stop offset="1" stop-color="#ffb347"/></linearGradient>
+    <radialGradient id="halo" cx=".9" cy=".5" r=".6"><stop offset="0" stop-color="#3df2ff" stop-opacity=".28"/><stop offset="1" stop-color="#8040ff" stop-opacity="0"/></radialGradient>
+    <filter id="neon" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <g id="fig">
+      <path d="M-26,-44 L26,-44 L32,-104 L-32,-104 Z" fill="#07040e"/>
+      <path d="M-32,-104 Q0,-118 32,-104 L24,-96 Q0,-108 -24,-96 Z" fill="#07040e"/>
+      <path d="M-26,-44 L-34,-4 L-20,-4 L-12,-42 Z" fill="#07040e"/>
+      <path d="M26,-44 L34,-4 L20,-4 L12,-42 Z" fill="#07040e"/>
+      <circle cx="0" cy="-118" r="12" fill="#07040e"/>
+    </g>
+  </defs>
+  <style>.pulse{animation:pulse 6s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:1}50%{opacity:.8}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+
+  <rect x="4" y="4" width="1192" height="332" rx="24" fill="#0d0810"/>
+  <rect x="4" y="4" width="1192" height="332" rx="24" fill="none" stroke="url(#holo)" stroke-opacity=".35" stroke-width="2"/>
+  <ellipse cx="1080" cy="170" rx="380" ry="160" fill="url(#halo)"/>
+
+  <line x1="60" y1="282" x2="1140" y2="282" stroke="url(#holo)" stroke-opacity=".4" stroke-width="3"/>
+
+  <!-- wizard -->
+  <g transform="translate(230 282)">
+    <use href="#fig"/>
+    <ellipse cx="0" cy="-116" rx="26" ry="5.5" fill="#07040e"/>
+    <path d="M-18,-116 L2,-178 L20,-116 Z" fill="#07040e"/>
+    <path d="M-32,-104 Q0,-118 32,-104" fill="none" stroke="url(#holo)" stroke-opacity=".45" stroke-width="2"/>
+  </g>
+
+  <!-- nerd -->
+  <g transform="translate(560 282)">
+    <use href="#fig"/>
+    <g fill="none" stroke="url(#holo)" stroke-width="2.6" opacity=".9">
+      <circle cx="-7.5" cy="-118" r="6.5"/><circle cx="7.5" cy="-118" r="6.5"/><path d="M-1,-118 L1,-118"/>
+    </g>
+    <path d="M-32,-104 Q0,-118 32,-104" fill="none" stroke="url(#holo)" stroke-opacity=".45" stroke-width="2"/>
+  </g>
+
+  <!-- life lover -->
+  <g transform="translate(880 282)">
+    <use href="#fig"/>
+    <path d="M22,-96 Q40,-106 46,-122 L36,-126 Q32,-112 20,-102 Z" fill="#07040e"/>
+    <g transform="translate(50 -132)" fill="none" stroke="url(#holo)" stroke-width="2.6">
+      <path d="M-8,-9 L8,-9 L4,5 L-4,5 Z"/><path d="M0,5 L0,14 M-6,14 L6,14"/>
+    </g>
+    <path d="M-32,-104 Q0,-118 32,-104" fill="none" stroke="url(#holo)" stroke-opacity=".45" stroke-width="2"/>
+  </g>
+
+  <!-- the dumb ass, at the front, glowing -->
+  <g class="pulse" transform="translate(1096 282)">
+    <use href="#fig"/>
+    <ellipse cx="0" cy="-128" rx="30" ry="6.5" fill="#07040e"/>
+    <path d="M-15,-128 Q-15,-152 0,-152 Q15,-152 15,-128 Z" fill="#07040e"/>
+    <path d="M-32,-104 Q0,-118 32,-104" fill="none" stroke="url(#holo)" stroke-opacity=".85" stroke-width="2.6"/>
+    <path d="M-15,-152 Q0,-160 15,-152" fill="none" stroke="url(#holo)" stroke-opacity=".7" stroke-width="2.4"/>
+    <g filter="url(#neon)" transform="translate(0 -196)">
+      <path d="M-16,-30 C-16,-52 16,-52 16,-30 C16,-16 3,-13 3,2" fill="none" stroke="url(#holo)" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="3" cy="16" r="5.5" fill="url(#holo)"/>
+    </g>
+  </g>
+</svg>

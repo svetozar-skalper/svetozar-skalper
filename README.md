@@ -9,6 +9,7 @@
 ![found: the bug in the rope](https://img.shields.io/badge/found-the%20bug%20in%20the%20rope-FFB347)
 
 <a href="#the-question">The question</a> •
+<a href="#the-lineup">The lineup</a> •
 <a href="#the-payoff">The payoff</a> •
 <a href="#the-kit">The kit</a> •
 <a href="#the-line">The line</a>
@@ -26,6 +27,21 @@ Everyone at the front already knew the answer, so nobody asked. I asked anyway:
 > **"Why is there a rope? …No, really. Why is there a rope?"**
 
 It's a dumb question right up until it isn't. Ask it early, out loud and cheap, and half the bugs die before anyone builds the wrong thing. That's the whole job — I'm the cheap test that runs before the expensive mistake.
+
+<a id="the-lineup"></a>
+
+## 🕶️ The lineup
+
+Four of us at the door. Same name on the street, so the work signs for us — but everyone knows who's who.
+
+<img src="media/lineup.svg" alt="The queue at Svetozar Skalper: the wizard, the nerd, the life lover and the dumb ass at the front" width="100%" />
+
+- 🧙 **Wizard** — "The bouncer's certificate expires Thursday. I'll tell him after."
+- 🤓 **Nerd** — "Capacity is 180. Counting the bots by the bar, we're at 212."
+- 🍷 **Life lover** — "Nobody said we can't deploy from the dancefloor."
+- 🫠 **Dumb ass** — *that's me.* "Why is there a rope? …No, really. Why is there a rope?"
+
+I'm the last one. It's the best job in the queue.
 
 <a id="the-payoff"></a>
 
@@ -60,10 +76,14 @@ Most of it lives behind the door at [**Svetozar Skalper Corporation**](https://g
 
 ## 📜 The line
 
+<div align="center">
+  <img src="media/crest-dumbass.svg" alt="The dumb ass crest: a holographic diamond with a question mark" width="220" />
+</div>
+
 I don't check the list. I just stand at the front and ask.
 
 - 🌐 [svetozar-skalper-corporation.io](https://svetozar-skalper-corporation.io)
-- 📡 [svetozar@svetozarskalper.io](mailto:svetozar@svetozarskalper.io)
+- 📡 [svetozar@svetozar-skalper-corporation.io](mailto:svetozar@svetozar-skalper-corporation.io)
 - 🏢 [the corporation on GitHub](https://github.com/svetozar-skalper-corporation)
 
 <sub>Ask the dumb question. It's cheaper than the answer you'll learn the hard way.</sub>
