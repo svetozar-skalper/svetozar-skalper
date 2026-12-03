@@ -42,7 +42,7 @@ DEFAULT_TIMEOUT = 600
 # created, pushed or deleted — while every other fork is privatized as usual.
 # Override with the IGNORE_FORKS environment variable: a comma- or
 # whitespace-separated list of repository names.
-IGNORE_FORKS: List[str] = ["api-docs", "awesome-ai-agents", "awesome-opencode"]
+IGNORE_FORKS: List[str] = ["api-docs", "awesome-ai-agents", "opencode"]
 
 Runner = Callable[..., "subprocess.CompletedProcess"]
 Log = Callable[[str], None]
