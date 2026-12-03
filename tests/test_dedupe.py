@@ -4,9 +4,9 @@ organization copy wins when a name is duplicated."""
 import unittest
 
 try:
-    from scripts.privatize_forks import select_forks
+    from scripts.privatize_forks import select_forks, superseded_duplicates
 except ImportError:  # tests/ as the top-level directory
-    from privatize_forks import select_forks
+    from privatize_forks import select_forks, superseded_duplicates
 
 USER = "svetozar-skalper"
 ORG = "svetozar-skalper-corporation"
@@ -46,6 +46,20 @@ class TestSelectForks(unittest.TestCase):
 
     def test_empty_inputs(self):
         self.assertEqual(select_forks([], []), [])
+
+
+class TestSupersededDuplicates(unittest.TestCase):
+    def test_the_losing_copy_is_reported_and_left_alone(self):
+        user = [repo(USER, "proj")]
+        org = [repo(ORG, "proj")]
+        losers = superseded_duplicates(user, org, select_forks(user, org))
+        self.assertEqual([item["source"] for item in losers], [USER + "/proj"])
+        self.assertIn(ORG + "/proj", losers[0]["detail"])
+
+    def test_no_duplicates_means_nothing_is_superseded(self):
+        user = [repo(USER, "a")]
+        org = [repo(ORG, "b")]
+        self.assertEqual(superseded_duplicates(user, org, select_forks(user, org)), [])
 
 
 if __name__ == "__main__":

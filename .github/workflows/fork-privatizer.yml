@@ -5,8 +5,8 @@ on:
     - cron: '17 4 * * *'
   workflow_dispatch:
     inputs:
-      live:
-        description: 'Perform real actions (default: dry-run)'
+      dry_run:
+        description: 'Report only, mutate nothing (untick to act for real)'
         type: boolean
         default: false
 
@@ -28,11 +28,12 @@ jobs:
         with:
           persist-credentials: false
 
+      # The Client ID is public — it only identifies the App; the private key below is the secret.
       - name: Mint an installation token for the personal account
         id: user_token
         uses: actions/create-github-app-token@v3
         with:
-          app-id: ${{ secrets.fork_app_id }}
+          client-id: Iv23liomud0qzgAMPKF4
           private-key: ${{ secrets.fork_app_private_key }}
           owner: svetozar-skalper
 
@@ -40,20 +41,21 @@ jobs:
         id: org_token
         uses: actions/create-github-app-token@v3
         with:
-          app-id: ${{ secrets.fork_app_id }}
+          client-id: Iv23liomud0qzgAMPKF4
           private-key: ${{ secrets.fork_app_private_key }}
           owner: svetozar-skalper-corporation
 
       - name: Privatize forks
         env:
-          LIVE: ${{ inputs.live || 'false' }}
+          # The schedule acts for real; a manual dispatch can ask for a dry run instead.
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
           FORK_USER_TOKEN: ${{ steps.user_token.outputs.token }}
           FORK_ORG_TOKEN: ${{ steps.org_token.outputs.token }}
         run: |
-          if [ "$LIVE" = "true" ]; then
-            echo "live run: forks will be privatized and originals deleted after verification"
-            python3 scripts/privatize_forks.py --live
-          else
+          if [ "$DRY_RUN" = "true" ]; then
             echo "dry run: plan only, nothing is mutated"
             python3 scripts/privatize_forks.py
+          else
+            echo "live run: every fork becomes a private <name>-fork repo; originals are deleted after verification"
+            python3 scripts/privatize_forks.py --live
           fi

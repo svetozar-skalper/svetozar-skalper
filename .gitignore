@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# setup doc kept out of this public profile repository
+docs/fork-privatizer.md
