@@ -38,6 +38,12 @@ TARGET_SUFFIX = "-fork"
 REPLICATED_BRANCH = "main"
 DEFAULT_TIMEOUT = 600
 
+# Forks whose repository NAME appears here are left untouched — never cloned,
+# created, pushed or deleted — while every other fork is privatized as usual.
+# Override with the IGNORE_FORKS environment variable: a comma- or
+# whitespace-separated list of repository names.
+IGNORE_FORKS: List[str] = ["api-docs", "awesome-ai-agents", "awesome-opencode"]
+
 Runner = Callable[..., "subprocess.CompletedProcess"]
 Log = Callable[[str], None]
 Outcome = Tuple[bool, str]  # (ok, reason when not ok)
@@ -90,6 +96,18 @@ def mask_token(token: str, log: Log = print) -> None:
 
 
 # --------------------------------------------------------------------------- selection
+
+
+def ignored_names() -> set:
+    """Repository names to leave untouched.
+
+    The ``IGNORE_FORKS`` environment variable wins when set (comma- or
+    whitespace-separated); otherwise the ``IGNORE_FORKS`` default is used.
+    """
+    raw = os.environ.get("IGNORE_FORKS", "")
+    if raw.strip():
+        return {part for part in raw.replace(",", " ").split() if part}
+    return set(IGNORE_FORKS)
 
 
 def select_forks(user_repos: List[Dict[str, Any]], org_repos: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
@@ -326,9 +344,13 @@ def run_all(live: bool, tokens: Optional[Dict[str, str]], user_repos: List[Dict[
     selected = select_forks(user_repos, org_repos)
     summary["superseded"] = superseded_duplicates(user_repos, org_repos, selected)
 
+    ignore = ignored_names()
     for fork in selected:
         name = fork["name"]
         source = fork["full_name"]
+        if name in ignore:
+            summary["skipped"].append({"source": source, "detail": "ignored (listed in IGNORE_FORKS)"})
+            continue
         if name.endswith(TARGET_SUFFIX):
             summary["skipped"].append({"source": source, "detail": "name already ends with %s" % TARGET_SUFFIX})
             continue
