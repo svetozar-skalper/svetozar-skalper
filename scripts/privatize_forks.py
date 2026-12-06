@@ -169,6 +169,26 @@ def clone_fork(repo_full_name: str, target_dir: str, branch: str, token: str, ru
     return (_ok(result), "" if _ok(result) else _detail(result))
 
 
+def strip_workflows(local_dir: str, branch: str, token: str, runner: Runner = _run) -> Outcome:
+    """Drop upstream CI before the push: a private repo must not arm workflows."""
+    if not os.path.isdir(os.path.join(local_dir, ".github", "workflows")):
+        return True, "none"
+    removed = runner(["git", "-C", local_dir, "rm", "-r", "-q", "--ignore-unmatch", ".github/workflows"],
+                     env=_auth_env(token), cwd=local_dir)
+    if not _ok(removed):
+        return False, _detail(removed)
+    committed = runner(["git", "-C", local_dir, "-c", "user.name=fork-privatizer",
+                        "-c", "user.email=fork-privatizer@users.noreply.github.com",
+                        "commit", "-q", "-m", "chore: drop upstream CI workflows (private fork)"],
+                       env=_auth_env(token), cwd=local_dir)
+    if _ok(committed):
+        return True, ""
+    text = ((committed.stdout or "") + " " + (committed.stderr or "")).lower()
+    if "nothing to commit" in text or "nothing added to commit" in text or "no changes added" in text:
+        return True, "unchanged"
+    return False, _detail(committed)
+
+
 def local_branch_exists(local_dir: str, branch: str, token: str, runner: Runner = _run) -> bool:
     """A tag named like the branch would clone into a detached HEAD, so confirm
     a real local branch exists before pushing anything."""
@@ -207,6 +227,12 @@ def push_branch(local_dir: str, target_url: str, branch: str, token: str, runner
 def set_default_branch(org: str, target_name: str, branch: str, token: str, runner: Runner = _run) -> Outcome:
     result = runner(["gh", "api", "-X", "PATCH", "/repos/%s/%s" % (org, target_name), "-f", "default_branch=%s" % branch],
                     env=_auth_env(token))
+    return (_ok(result), "" if _ok(result) else _detail(result))
+
+
+def disable_actions(org: str, target_name: str, token: str, runner: Runner = _run) -> Outcome:
+    result = runner(["gh", "api", "-X", "PUT", "/repos/%s/%s/actions/permissions" % (org, target_name),
+                     "-F", "enabled=false"], env=_auth_env(token))
     return (_ok(result), "" if _ok(result) else _detail(result))
 
 
@@ -265,7 +291,7 @@ def delete_original_fork(repo_full_name: str, token: str, runner: Runner = _run)
 
 def privatize_one(fork: Dict[str, Any], tokens: Dict[str, str], workdir: str, org_owner: str = ORG_OWNER,
                   runner: Runner = _run, log: Log = print) -> Dict[str, Any]:
-    """Clone main -> create private org repo -> push main -> set default branch
+    """Clone main -> strip workflows -> create private org repo (Actions off) -> push main -> set default branch
     -> verify -> confirm the fork has not moved -> delete it. Never raises."""
     name = fork["name"]
     source = fork["full_name"]
@@ -297,11 +323,20 @@ def privatize_one(fork: Dict[str, Any], tokens: Dict[str, str], workdir: str, or
                                % (REPLICATED_BRANCH, fallback, reason))
         actions.append("clone:ok(%s)" % branch)
 
+        ok, reason = strip_workflows(local_dir, branch, source_token, runner)
+        if not ok:
+            actions.append("strip:failed")
+            return outcome("failed", "could not strip upstream workflows (%s)" % reason)
+        actions.append("strip:ok(%s)" % (reason or "removed"))
+
         ok, reason = create_org_repo(org_owner, target_name, True, tokens["org"], runner)
         if not ok:
             actions.append("create_target:failed")
             return outcome("failed", "could not create the private organization repository (%s)" % reason)
         actions.append("create_target:ok")
+
+        ok, reason = disable_actions(org_owner, target_name, tokens["org"], runner)
+        actions.append("actions_off:ok" if ok else "actions_off:failed(%s)" % reason)
 
         ok, reason = push_branch(local_dir, target_url, branch, tokens["org"], runner)
         if not ok:
@@ -360,7 +395,9 @@ def run_all(live: bool, tokens: Optional[Dict[str, str]], user_repos: List[Dict[
             note = " (duplicate across owners — the organization copy wins)" if duplicated else ""
             log("PLAN %s -> %s%s" % (source, target_full, note))
             log("      clone branch %s of https://github.com/%s.git" % (REPLICATED_BRANCH, source))
+            log("      remove .github/workflows from the clone (no CI in the private copy)")
             log("      create private %s when absent" % target_full)
+            log("      disable Actions on %s" % target_full)
             log("      push branch %s only (no other branches, no tags)" % REPLICATED_BRANCH)
             log("      set the default branch to %s" % REPLICATED_BRANCH)
             log("      verify the pushed branch")
